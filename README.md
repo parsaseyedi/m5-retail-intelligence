@@ -65,7 +65,7 @@ Weekly seasonality makes Seasonal Naive-7 a strong validation benchmark; Poisson
 
 ## Application
 
-Five pages: Executive Overview, Demand Explorer, Forecast Quality, Model Runs and Data Quality. The app uses parameterized SQL, read-only transactions and caching. [Demo walkthrough](docs/demo.md).
+Five pages: Executive Overview, Demand Explorer, Forecast Quality, Model Runs and Data Quality. The app uses parameterized SQL, read-only transactions and caching.
 
 ![executive](docs/screenshots/app/executive.png)
 ![demand](docs/screenshots/app/demand.png)
