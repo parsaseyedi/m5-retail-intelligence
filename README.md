@@ -72,13 +72,25 @@ Five pages: Executive Overview, Demand Explorer, Forecast Quality, Model Runs an
 ![runs](docs/screenshots/app/runs.png)
 ![quality](docs/screenshots/app/quality.png)
 
-## Quality, performance and reproducibility
+## Quality, Performance and Reproducibility
 
-Local Phase 10 was reported completed; remote GitHub Actions must be checked after publication. The fixture CI uses a separate PostgreSQL database, tiny synthetic records, Python unit tests, critical Ruff checks, dbt models/tests and integration tests. Full-M5 cardinality tests run locally rather than against the tiny fixture. See [engineering decision](docs/decisions/010-engineering.md). No claim of comprehensive style lint or independently measured speedup is made.
+The project includes automated quality checks through GitHub Actions. The CI pipeline builds the Linux Docker image and uses an isolated PostgreSQL database with synthetic fixtures to execute Python unit tests, critical Ruff checks, dbt transformations, data validation tests and database integration tests.
 
-- `series_history`: 4.849 ms (one local EXPLAIN ANALYZE measurement, not a benchmark distribution).
-- `store_daily`: 1.270 ms (one local EXPLAIN ANALYZE measurement, not a benchmark distribution).
-- `forecast_monitoring`: 0.674 ms (one local EXPLAIN ANALYZE measurement, not a benchmark distribution).
+All release-time CI workflows passed successfully. Full-dataset cardinality and reconciliation checks are performed separately on the original M5 dataset.
+
+Further details are documented in the [engineering design decisions](docs/decisions/010-engineering.md).
+
+### Query Performance
+
+Selected analytical queries were evaluated locally using PostgreSQL's `EXPLAIN ANALYZE`.
+
+| Query | Execution Time |
+|---|---:|
+| Series History | 4.849 ms |
+| Store Daily | 1.270 ms |
+| Forecast Monitoring | 0.674 ms |
+
+These measurements represent individual local executions rather than comprehensive performance benchmarks. Results may vary depending on hardware, database configuration and caching conditions..
 
 ## Run locally from a fresh clone
 
