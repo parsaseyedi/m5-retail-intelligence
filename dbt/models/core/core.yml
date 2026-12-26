@@ -1,0 +1,64 @@
+version: 2
+models:
+  - name: dim_date
+    description: One row per calendar day; includes future known calendar information.
+    columns:
+      - name: day_num
+        data_tests: [unique, not_null]
+      - name: calendar_date
+        data_tests: [unique, not_null]
+  - name: dim_product
+    description: One row per item, with department and category.
+    columns:
+      - name: item_id
+        data_tests: [unique, not_null]
+      - name: dept_id
+        data_tests: [not_null]
+      - name: cat_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [FOODS, HOBBIES, HOUSEHOLD]
+  - name: dim_store
+    description: One row per store, with its state.
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+      - name: state_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              values: [CA, TX, WI]
+  - name: dim_series
+    description: Bridge with one row per item-store pair; preserves the compact ingestion key.
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
+      - name: item_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: item_id
+      - name: store_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_store')
+              field: store_id
+  - name: fact_daily_sales
+    description: One row per item-store-date (equivalently series_id and day_num); view over indexed raw sales. Zero sales retained. Full-grain tests are singular tests.
+    columns:
+      - name: series_id
+        description: Compact series key.
+      - name: sales_date
+        description: Observed sales date, never a future forecast date.
+      - name: units_sold
+        description: Nonnegative daily units, including zero.
+  - name: fact_weekly_price
+    description: One row per item-store-M5-week; view over the raw price table, without daily price expansion.
+    columns:
+      - name: wm_yr_wk
+        description: M5 week key, not an ISO week number.
+      - name: sell_price
+        description: Positive weekly selling price in USD.

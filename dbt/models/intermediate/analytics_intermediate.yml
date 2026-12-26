@@ -1,0 +1,8 @@
+version: 2
+models:
+  - name: int_daily_enriched
+    description: One historical series-day. Left join preserves unpriced observations; revenue is a proxy and null when price is unavailable.
+  - name: int_store_department_daily
+    description: One store-department-day. Shared aggregation avoids repeating the largest price join.
+  - name: int_series_weekly
+    description: One observed series-week, including partial weeks and zero sales. Used for historical price comparisons.

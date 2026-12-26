@@ -1,0 +1,14 @@
+version: 2
+sources:
+  - name: forecast_persistence
+    schema: ml
+    description: Completed, validated historical forecasting experiments.
+    tables:
+      - name: forecast_experiment
+        description: One row per Phase 7 experiment, including its Phase 6 reference manifest and artifact digest.
+      - name: forecast_run
+        description: One model execution per experiment and temporal fold.
+      - name: forecast_prediction
+        description: One prediction and observed outcome per run, item-store series and target day.
+      - name: forecast_metric
+        description: One metric per run, segment type, segment and metric name. Undefined strict scores remain null.

@@ -1,0 +1,14 @@
+version: 2
+models:
+  - name: int_forecast_calendar
+    description: Known calendar features and previous M5 week mapping; includes future dates.
+    columns:
+      - name: day_num
+        data_tests: [unique, not_null]
+  - name: int_forecast_series
+    description: Static item-store hierarchy, with one row per series.
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
+  - name: fct_forecast_features
+    description: Historical one-step training features at series-day grain. units_sold is the label, not a feature. Demand windows end strictly before the target. Price availability uses the as-of day.

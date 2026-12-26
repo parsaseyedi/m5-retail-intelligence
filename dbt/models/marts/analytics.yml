@@ -1,0 +1,18 @@
+version: 2
+models:
+  - name: mart_store_daily
+    description: One store-day. Active items sold at least one unit. Revenue proxy excludes unpriced sales.
+  - name: mart_category_daily
+    description: One department-day with category rollup key. Average price is per priced item-store-day, not sales-weighted.
+  - name: mart_demand_profile
+    description: One historical series. Zero rate includes pre-launch days; CV is undefined at zero mean. Not a cutoff-safe training feature.
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
+  - name: mart_price_behavior
+    description: One historical series. Latest price and median use observed weeks only; demand change is descriptive, not causal.
+    columns:
+      - name: series_id
+        data_tests: [unique, not_null]
+  - name: mart_event_impact
+    description: One store-department-event name/type. Compared with same-weekday non-event days. Overlapping events are not additive.

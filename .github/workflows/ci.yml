@@ -1,0 +1,19 @@
+name: M5 quality gates
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Linux application and pipeline image
+        run: docker compose -p m5-ci-actions -f compose.ci.yaml build quality
+      - name: Unit tests, dbt build and integration smoke
+        run: |
+          docker compose -p m5-ci-actions -f compose.ci.yaml up -d --wait postgres
+          docker compose -p m5-ci-actions -f compose.ci.yaml run --rm --no-deps quality
+      - name: Cleanup isolated fixture stack
+        if: always()
+        run: docker compose -p m5-ci-actions -f compose.ci.yaml down --remove-orphans

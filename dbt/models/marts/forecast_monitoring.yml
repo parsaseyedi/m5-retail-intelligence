@@ -1,0 +1,15 @@
+version: 2
+models:
+  - name: mart_forecast_monitoring
+    description: One row per run, target day, store and category. Stores additive error components for correct downstream aggregation. Bias equals forecast minus actual. No production forecasts or hierarchy WRMSSE are inferred here.
+    columns:
+      - name: run_id
+        data_tests: [not_null]
+      - name: forecast_date
+        data_tests: [not_null]
+      - name: horizon_day
+        data_tests: [not_null]
+      - name: store_id
+        data_tests: [not_null]
+      - name: cat_id
+        data_tests: [not_null]

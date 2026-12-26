@@ -1,0 +1,28 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: m5_ci
+      POSTGRES_USER: m5_ci
+      POSTGRES_PASSWORD: fixture_only_password
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U m5_ci -d m5_ci"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    tmpfs:
+      - /var/lib/postgresql/data
+  quality:
+    build: .
+    image: m5-retail-ci:local
+    environment:
+      POSTGRES_DB: m5_ci
+      POSTGRES_USER: m5_ci
+      POSTGRES_PASSWORD: fixture_only_password
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: '5432'
+      M5_FIXTURE_TEST: '1'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ["python", "scripts/run_fixture_ci.py"]

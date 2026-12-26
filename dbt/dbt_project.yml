@@ -1,0 +1,24 @@
+name: m5_retail
+version: '1.0.0'
+config-version: 2
+profile: m5_retail
+model-paths: [models]
+macro-paths: [macros]
+test-paths: [tests]
+analysis-paths: [analyses]
+clean-targets: [target, dbt_packages]
+models:
+  m5_retail:
+    staging:
+      +schema: staging
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    intermediate:
+      +schema: analytics
+      +materialized: view
+    marts:
+      +schema: analytics
+    ml:
+      +schema: ml

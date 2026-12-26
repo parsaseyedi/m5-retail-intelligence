@@ -1,0 +1,22 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Validated M5 competition data loaded by the Python COPY pipeline.
+    tables:
+      - name: calendar
+        description: One row per M5 calendar day, including 28 future dates.
+        columns:
+          - name: day_num
+            data_tests: [unique, not_null]
+      - name: sales_series
+        description: One row per item-store series, including original source ID.
+        columns:
+          - name: series_id
+            data_tests: [unique, not_null]
+      - name: sales_long
+        description: One row per series and historical day, including zeros. Raw primary key enforces the grain.
+      - name: sell_prices
+        description: One row per item, store and M5 week. Raw primary key enforces the grain.
+      - name: load_audit
+        description: Successful ingestion runs and reconciled source totals.
