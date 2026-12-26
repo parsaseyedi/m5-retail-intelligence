@@ -1,4 +1,5 @@
 # M5 Retail Intelligence
+![CI](https://github.com/parsaseyedi/m5-retail-intelligence/actions/workflows/ci.yml/badge.svg)
 
 End-to-end retail demand intelligence: PostgreSQL and dbt transform M5 historical sales into a tested analytical warehouse, SQL supplies cutoff-safe features, LightGBM forecasts demand, and Streamlit exposes persisted business and forecasting results.
 
