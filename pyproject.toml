@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "m5-retail-intelligence"
-version = "0.1.0"
+version = "1.0.0"
 description = "SQL-first retail demand intelligence platform"
 requires-python = ">=3.12,<3.13"
 
