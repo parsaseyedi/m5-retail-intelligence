@@ -1,5 +1,15 @@
-# Data acquisition
+## Data Acquisition
 
-Download the M5 Forecasting - Accuracy competition files from [Kaggle](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data) after accepting applicable terms. Extract the original CSVs into `data/raw/`. The loader uses `calendar.csv`, `sell_prices.csv` and `sales_train_evaluation.csv`. Keep the validation file and sample submission if downloaded, but do not append overlapping training data. The observed sales end at d_1941; the calendar continues through d_1969.
+This project uses the publicly available [M5 Forecasting – Accuracy dataset](https://www.kaggle.com/competitions/m5-forecasting-accuracy/data), which contains historical Walmart sales, product prices, and calendar information.
 
-Do not commit the downloaded files, generated row-level predictions, database dumps or credentials. The small synthetic fixture in `data/fixtures/` is separate from the competition data. Review competition terms before publishing derived results; a source-code license does not license the dataset.
+To reproduce the project, download the dataset from Kaggle and place the following files in `data/raw/`:
+
+- `calendar.csv`
+- `sell_prices.csv`
+- `sales_train_evaluation.csv`
+
+The dataset covers 1,941 days of historical sales, with calendar information extending to 1,969 days.
+
+The original dataset is not distributed with this repository. A small synthetic dataset is included in `data/fixtures/` for automated testing and validation.
+
+Access to and use of the original dataset are subject to Kaggle's applicable competition terms. The repository's source-code licensing does not extend to the dataset.
